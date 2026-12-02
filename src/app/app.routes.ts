@@ -28,32 +28,42 @@ export const routes: Routes = [
       },
       {
         path: 'dashboard',
-        component: ModulePlaceholderComponent,
-        data: { title: 'Panel Principal (Dashboard)' }
+        loadComponent: () =>
+          import('./features/dashboard/pages/dashboard-page/dashboard-page.component').then(
+            (m) => m.DashboardPageComponent
+          )
       },
       {
         path: 'dashboard/admin',
         canActivate: [roleGuard(['ADMIN', 'ADMINISTRADOR'])],
-        component: ModulePlaceholderComponent,
-        data: { title: 'Panel de Administración' }
+        loadComponent: () =>
+          import('./features/dashboard/pages/dashboard-page/dashboard-page.component').then(
+            (m) => m.DashboardPageComponent
+          )
       },
       {
         path: 'dashboard/recepcionista',
         canActivate: [roleGuard(['RECEPCIONISTA', 'ADMIN', 'ADMINISTRADOR'])],
-        component: ModulePlaceholderComponent,
-        data: { title: 'Panel de Recepción' }
+        loadComponent: () =>
+          import('./features/dashboard/pages/dashboard-page/dashboard-page.component').then(
+            (m) => m.DashboardPageComponent
+          )
       },
       {
         path: 'dashboard/veterinario',
         canActivate: [roleGuard(['VETERINARIO'])],
-        component: ModulePlaceholderComponent,
-        data: { title: 'Panel Clínico Veterinario' }
+        loadComponent: () =>
+          import('./features/dashboard/pages/dashboard-page/dashboard-page.component').then(
+            (m) => m.DashboardPageComponent
+          )
       },
       {
         path: 'dashboard/inventario',
         canActivate: [roleGuard(['ENCARGADO_INVENTARIO', 'ADMIN', 'ADMINISTRADOR'])],
-        component: ModulePlaceholderComponent,
-        data: { title: 'Panel de Control de Inventario' }
+        loadComponent: () =>
+          import('./features/inventario/pages/inventario-page/inventario-page.component').then(
+            (m) => m.InventarioPageComponent
+          )
       },
       {
         path: 'mascotas',
@@ -79,14 +89,18 @@ export const routes: Routes = [
       {
         path: 'inventario',
         canActivate: [roleGuard(['ADMIN', 'ADMINISTRADOR', 'ENCARGADO_INVENTARIO'])],
-        component: ModulePlaceholderComponent,
-        data: { title: 'Inventario de Medicamentos e Insumos' }
+        loadComponent: () =>
+          import('./features/inventario/pages/inventario-page/inventario-page.component').then(
+            (m) => m.InventarioPageComponent
+          )
       },
       {
         path: 'reportes',
         canActivate: [roleGuard(['ADMIN', 'ADMINISTRADOR'])],
-        component: ModulePlaceholderComponent,
-        data: { title: 'Reportes y Estadísticas' }
+        loadComponent: () =>
+          import('./features/reportes/pages/reportes-page/reportes-page.component').then(
+            (m) => m.ReportesPageComponent
+          )
       },
       {
         path: '**',
