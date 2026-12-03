@@ -46,8 +46,8 @@ interface NavItem {
           @for (item of filteredNavItems; track item.path) {
             <a
               [routerLink]="item.path"
-              routerLinkActive="bg-white text-brand-700 shadow-xs border border-brand-100"
-              [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+              routerLinkActive="!bg-teal-600 !text-white shadow-sm"
+              [routerLinkActiveOptions]="{ exact: false }"
               class="flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-slate-600 hover:text-brand-700 hover:bg-white/80 transition-all group overflow-hidden"
               [title]="!isHovered ? item.name : ''"
             >
@@ -153,7 +153,7 @@ export class SidebarComponent {
       name: 'Reportes y Analíticas',
       path: '/reportes',
       icon: 'reports',
-      roles: ['ADMIN', 'RECEPCIONISTA']
+      roles: ['ADMIN']
     }
   ];
 
